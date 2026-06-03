@@ -1,0 +1,25 @@
+{
+  "properties": {
+    "priority": 100,
+    "ruleCollections": [
+      {
+        "name": "network-rules",
+        "priority": 100,
+        "ruleCollectionType": "FirewallPolicyNatRuleCollection",
+        "action": { "type": "Dnat" },
+        "rules": [
+          {
+            "name": "rdp",
+            "ruleType": "NatRule",
+            "ipProtocols": [ "TCP" ],
+            "sourceAddresses": [ "<your-office-public-ip>/32" ],
+            "destinationAddresses": [ "<firewall-public-ip>" ],
+            "destinationPorts": [ "3389" ],
+            "translatedAddress": "<vm-private-ip>",
+            "translatedPort": "3389"
+          }
+        ]
+      }
+    ]
+  }
+}

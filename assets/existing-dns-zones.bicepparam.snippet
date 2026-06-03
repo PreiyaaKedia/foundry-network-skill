@@ -1,0 +1,12 @@
+// Drop into main.bicepparam. Each value is an object — empty resourceGroupName
+// causes the template to CREATE the zone locally; setting subscriptionId
+// references a zone in a different subscription (hub DNS).
+param existingDnsZones = {
+  'privatelink.services.ai.azure.com':       { subscriptionId: '<hub-sub>', resourceGroupName: '<hub-rg>' }
+  'privatelink.openai.azure.com':            { subscriptionId: '<hub-sub>', resourceGroupName: '<hub-rg>' }
+  'privatelink.cognitiveservices.azure.com': { subscriptionId: '<hub-sub>', resourceGroupName: '<hub-rg>' }
+  'privatelink.search.windows.net':          { subscriptionId: '<hub-sub>', resourceGroupName: '<hub-rg>' }
+  'privatelink.blob.core.windows.net':       { subscriptionId: '<hub-sub>', resourceGroupName: '<hub-rg>' }
+  'privatelink.documents.azure.com':         { subscriptionId: '<hub-sub>', resourceGroupName: '<hub-rg>' }
+  'privatelink.azure-api.net':               { subscriptionId: '<hub-sub>', resourceGroupName: '<hub-rg>' }
+}

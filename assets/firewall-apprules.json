@@ -1,0 +1,113 @@
+{
+  "properties": {
+    "priority": 300,
+    "ruleCollections": [
+      {
+        "name": "aiservices-fqdn",
+        "priority": 100,
+        "ruleCollectionType": "FirewallPolicyFilterRuleCollection",
+        "action": { "type": "Allow" },
+        "rules": [
+          {
+            "name": "aiservices-data",
+            "ruleType": "ApplicationRule",
+            "protocols": [ { "port": 443, "protocolType": "Https" } ],
+            "sourceAddresses": [ "192.168.1.0/24", "192.168.3.0/24", "192.168.7.0/24" ],
+            "targetFqdns": [
+              "*.openai.azure.com",
+              "*.search.windows.net",
+              "*.blob.core.windows.net",
+              "*.queue.core.windows.net",
+              "*.table.core.windows.net",
+              "*.file.core.windows.net",
+              "*.documents.azure.com",
+              "*.azure-api.net",
+              "*.services.ai.azure.com",
+              "*.cognitiveservices.azure.com"
+            ]
+          },
+          {
+            "name": "entra",
+            "ruleType": "ApplicationRule",
+            "protocols": [ { "port": 443, "protocolType": "Https" } ],
+            "sourceAddresses": [ "192.168.1.0/24", "192.168.3.0/24", "192.168.7.0/24" ],
+            "targetFqdns": [
+              "login.microsoftonline.com",
+              "*.login.microsoftonline.com",
+              "login.microsoft.com",
+              "*.login.microsoft.com",
+              "login.windows.net"
+            ]
+          },
+          {
+            "name": "msi-identity",
+            "ruleType": "ApplicationRule",
+            "protocols": [ { "port": 443, "protocolType": "Https" } ],
+            "sourceAddresses": [ "192.168.1.0/24", "192.168.3.0/24", "192.168.7.0/24" ],
+            "targetFqdns": [ "*.identity.azure.net" ]
+          },
+          {
+            "name": "management",
+            "ruleType": "ApplicationRule",
+            "protocols": [ { "port": 443, "protocolType": "Https" } ],
+            "sourceAddresses": [ "192.168.1.0/24", "192.168.3.0/24", "192.168.7.0/24" ],
+            "targetFqdns": [ "management.azure.com", "*.management.azure.com" ]
+          },
+          {
+            "name": "graph",
+            "ruleType": "ApplicationRule",
+            "protocols": [ { "port": 443, "protocolType": "Https" } ],
+            "sourceAddresses": [ "192.168.1.0/24", "192.168.3.0/24", "192.168.7.0/24" ],
+            "targetFqdns": [ "graph.microsoft.com" ]
+          },
+          {
+            "name": "container-registry",
+            "ruleType": "ApplicationRule",
+            "protocols": [ { "port": 443, "protocolType": "Https" } ],
+            "sourceAddresses": [ "192.168.1.0/24", "192.168.7.0/24" ],
+            "targetFqdns": [
+              "mcr.microsoft.com",
+              "*.data.mcr.microsoft.com",
+              "*.azurecr.io"
+            ]
+          },
+          {
+            "name": "geneva-monitoring",
+            "ruleType": "ApplicationRule",
+            "protocols": [ { "port": 443, "protocolType": "Https" } ],
+            "sourceAddresses": [ "192.168.1.0/24", "192.168.3.0/24", "192.168.4.0/24", "192.168.7.0/24" ],
+            "targetFqdns": [
+              "*.prod.warm.ingest.monitor.core.windows.net",
+              "*.prod.hot.ingest.monitor.core.windows.net",
+              "*.prod.microsoftmetrics.com",
+              "*.prod.monitoring.core.windows.net",
+              "azureprofiler.trafficmanager.net",
+              "*.monitor.azure.com",
+              "*.in.applicationinsights.azure.com",
+              "dc.applicationinsights.azure.com",
+              "dc.applicationinsights.microsoft.com"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "vm-internet-poc",
+        "priority": 200,
+        "ruleCollectionType": "FirewallPolicyFilterRuleCollection",
+        "action": { "type": "Allow" },
+        "rules": [
+          {
+            "name": "vm-https-any",
+            "ruleType": "ApplicationRule",
+            "protocols": [
+              { "port": 443, "protocolType": "Https" },
+              { "port": 80,  "protocolType": "Http"  }
+            ],
+            "sourceAddresses": [ "192.168.3.0/24" ],
+            "targetFqdns": [ "*" ]
+          }
+        ]
+      }
+    ]
+  }
+}

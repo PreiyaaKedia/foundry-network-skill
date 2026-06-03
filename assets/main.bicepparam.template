@@ -1,0 +1,43 @@
+// sample-16 main.bicepparam scaffold — fill placeholders, then deploy.
+// Use the fork (PreiyaaKedia/foundry-standard-agent-central-dns, branch
+// cross-subscription-b) for cross-sub DNS, account-scoped connection,
+// and scoped Blob RBAC.
+
+using './main.bicep'
+
+// --- core ---
+param aiAccountName  = '<account-name>'        // globally unique
+param aiProjectName  = '<project-name>'
+param location       = '<region>'              // e.g. southindia
+
+// --- networking (spoke) ---
+param vnetName             = 'agent-vnet-test'
+param vnetAddressPrefix    = '192.168.0.0/16'
+param agentSubnetName      = 'agent-subnet-cs'
+param agentSubnetPrefix    = '192.168.7.0/24'   // delegated Microsoft.App/environments
+param peSubnetName         = 'pe-subnet'
+param peSubnetPrefix       = '192.168.1.0/24'
+param apimSubnetName       = 'apim-subnet'
+param apimSubnetPrefix     = '192.168.3.0/24'
+
+// --- Private DNS (cross-sub aware) ---
+// Empty resourceGroupName => template creates zone locally.
+// Set both subscriptionId + resourceGroupName for central / hub DNS.
+param existingDnsZones = {
+  'privatelink.services.ai.azure.com':       { subscriptionId: '', resourceGroupName: '' }
+  'privatelink.openai.azure.com':            { subscriptionId: '', resourceGroupName: '' }
+  'privatelink.cognitiveservices.azure.com': { subscriptionId: '', resourceGroupName: '' }
+  'privatelink.search.windows.net':          { subscriptionId: '', resourceGroupName: '' }
+  'privatelink.blob.core.windows.net':       { subscriptionId: '', resourceGroupName: '' }
+  'privatelink.documents.azure.com':         { subscriptionId: '', resourceGroupName: '' }
+  'privatelink.azure-api.net':               { subscriptionId: '', resourceGroupName: '' }
+}
+
+// --- APIM ---
+param apimSkuName     = 'StandardV2'           // or Internal-VNet variant
+param apimPublisherEmail = 'platform@contoso.com'
+param apimPublisherName  = 'Platform Team'
+
+// --- connection (fork only) ---
+// param connectionScope    = 'account'        // 'project' (default) | 'account'
+// param accountResourceId  = ''               // required if connectionScope = 'account'
